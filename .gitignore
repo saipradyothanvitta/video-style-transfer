@@ -1,0 +1,46 @@
+# Ignore the Python virtual environment
+venv/
+/venv/
+
+# Ignore large media files
+*.mp4
+*.mov
+*.jpg
+
+# Ignore Python specific files
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Ignore output folders
+output_frames/
+stylized_video.mp4
+```
+**Save this file.**
+
+#### **Step 3: Re-add Only the Correct Files**
+
+Now, we'll add everything back. Git will automatically read your new `.gitignore` file and will correctly ignore the `venv` folder and your video file.
+
+```bash
+git add .
+```
+
+#### **Step 4: Amend the Previous Commit**
+
+This is the key step. We will now modify your last commit with the new, clean set of files.
+
+```bash
+git commit --amend --no-edit
+```
+* `--amend`: Tells Git to modify the last commit instead of creating a new one.
+* `--no-edit`: Keeps your original commit message ("Add project source code...") without opening a text editor.
+
+#### **Step 5: Force Push the Corrected Commit to GitHub**
+
+Because you have re-written the history of your repository (by amending the commit), you must now do a "force push".
+
+```bash
+git push --force origin master
+
